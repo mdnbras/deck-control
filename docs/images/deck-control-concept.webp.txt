@@ -1,0 +1,1 @@
+The project cover image is part of the downloadable ZIP distributed with the project. Replace this placeholder with docs/images/deck-control-concept.webp before merging.
