@@ -9,6 +9,7 @@ enum class ControlKind { KEY, ENCODER }
 data class Binding(
     val label: String = "Sem ação",
     val shortcut: String = "",
+    val device: String? = null,
 )
 
 @Serializable
@@ -17,7 +18,7 @@ data class DeckControl(
     val kind: ControlKind,
     val x: Float,
     val y: Float,
-    val width: Float = if (kind == ControlKind.KEY) 82f else 94f,
+    val width: Float = if (kind == ControlKind.KEY) 82f else 148f,
     val height: Float = if (kind == ControlKind.KEY) 82f else 94f,
     val press: Binding = Binding(),
     val clockwise: Binding = Binding(),
@@ -29,6 +30,11 @@ data class DeckProfile(
     val name: String = "CapCut",
     val executable: String = "CapCut.exe",
     val controls: List<DeckControl> = defaultControls(),
+    val overlayScale: Float = 0.85f,
+    val overlayOpacity: Float = 0.88f,
+    val clickThrough: Boolean = true,
+    val overlayX: Int? = null,
+    val overlayY: Int? = null,
 )
 
 fun defaultControls(): List<DeckControl> {
@@ -52,18 +58,18 @@ fun defaultControls(): List<DeckControl> {
             press = Binding("Play/Pause", "Space"),
             clockwise = Binding("Avançar", "Right"),
             counterClockwise = Binding("Voltar", "Left")),
-        DeckControl("E2", ControlKind.ENCODER, 548f, 45f,
+        DeckControl("E2", ControlKind.ENCODER, 585f, 45f,
             press = Binding("Zoom ajuste", ""),
             clockwise = Binding("Zoom +", "Ctrl+Plus"),
             counterClockwise = Binding("Zoom -", "Ctrl+Minus")),
-        DeckControl("E3", ControlKind.ENCODER, 425f, 168f,
+        DeckControl("E3", ControlKind.ENCODER, 425f, 201f,
             press = Binding("Cortar", "Ctrl+B"),
             clockwise = Binding("Próximo corte", "Down"),
             counterClockwise = Binding("Corte anterior", "Up")),
-        DeckControl("E4", ControlKind.ENCODER, 548f, 168f,
+        DeckControl("E4", ControlKind.ENCODER, 585f, 201f,
             press = Binding("Navegar", ""),
-            clockwise = Binding("+10 passos", "Shift+Right"),
-            counterClockwise = Binding("-10 passos", "Shift+Left")),
+            clockwise = Binding("Avançar timeline", "Shift+Right"),
+            counterClockwise = Binding("Voltar timeline", "Shift+Left")),
     )
     return keys + encoders
 }

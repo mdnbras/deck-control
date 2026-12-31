@@ -1,4 +1,4 @@
-name: Compile Desktop
+name: Validate Desktop
 on: [push, pull_request]
 jobs:
   build:
@@ -10,4 +10,6 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - run: gradle compileKotlinDesktop
+        with:
+          gradle-version: '8.12.1'
+      - run: gradle desktopTest --stacktrace
