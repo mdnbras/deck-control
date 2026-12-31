@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.*
@@ -179,6 +180,7 @@ fun main() = application {
                         }
                         OutlinedButton(onClick = { profile = profile.copy(overlayX = null, overlayY = null) }) { Text("Posicionar no canto inferior direito") }
                         Divider()
+                        val focusManager = LocalFocusManager.current
                         val control = profile.controls.firstOrNull { it.id == selected }
                         if (control != null) {
                             Text("${control.id} · ${control.kind}", color = pale, fontWeight = FontWeight.Bold)
@@ -202,6 +204,7 @@ fun main() = application {
                                             capture.set(null); pending = null
                                         } else {
                                             pending = target
+                                            focusManager.clearFocus(force = true)
                                             capture.set(Capture(target, System.nanoTime() + 700_000_000L))
                                             last = "Aguarde 0,7 s e acione o controle físico (15 s)"
                                         }
@@ -291,7 +294,8 @@ private fun DeckLayout(profile: DeckProfile, scale: Float, selected: String?, pu
                     now - it < 350_000_000L
                 } ?: false
                 DeviceTile(c, modifier, scale, selected == c.id, lit(Action.PRESS),
-                    lit(Action.CLOCKWISE), lit(Action.COUNTER_CLOCKWISE))
+                    lit(Action.CLOCKWISE) && (pulses[Target(c.id, Action.CLOCKWISE)] ?: 0L) >= (pulses[Target(c.id, Action.COUNTER_CLOCKWISE)] ?: 0L),
+                    lit(Action.COUNTER_CLOCKWISE) && (pulses[Target(c.id, Action.COUNTER_CLOCKWISE)] ?: 0L) >= (pulses[Target(c.id, Action.CLOCKWISE)] ?: 0L))
             }
         }
     }

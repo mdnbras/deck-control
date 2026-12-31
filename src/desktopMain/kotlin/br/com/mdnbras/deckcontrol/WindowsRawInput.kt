@@ -164,6 +164,7 @@ class WindowsRawInput(
     override fun close() {
         running.set(false)
         hwnd?.let { runCatching { user32().PostMessageW(it, 0x8001, null, null) } }
+        worker?.let { if (it != Thread.currentThread()) it.join(1500) }
     }
 }
 

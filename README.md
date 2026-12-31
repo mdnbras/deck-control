@@ -59,6 +59,6 @@ A documentação Win32 de referência é [Using Raw Input](https://learn.microso
 
 ## Privacidade
 
-Os eventos são avaliados localmente e descartados quando não correspondem a vínculos cadastrados. Não há histórico de digitação, telemetria, envio de dados, armazenamento de eventos brutos ou execução de ações. Somente configurações explicitamente capturadas/editadas e salvas são persistidas. A entrada continua sendo entregue aos aplicativos mesmo durante a captura.
+Os eventos são avaliados localmente e descartados quando não correspondem a vínculos cadastrados. Não há histórico de digitação, telemetria, envio de dados, armazenamento de eventos brutos ou execução de ações. Somente configurações explicitamente capturadas/editadas e salvas são persistidas. A entrada continua sendo entregue aos aplicativos mesmo durante a captura. Use um aplicativo de teste vazio se não quiser executar o atalho real ao capturar.
 
 ![Configurador de referência](docs/images/reference-configurator.svg)
