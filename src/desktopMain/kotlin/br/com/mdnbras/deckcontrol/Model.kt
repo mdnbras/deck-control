@@ -9,6 +9,7 @@ enum class ControlKind { KEY, ENCODER }
 data class Binding(
     val label: String = "Sem ação",
     val shortcut: String = "",
+    val device: String? = null,
 )
 
 @Serializable
@@ -17,7 +18,7 @@ data class DeckControl(
     val kind: ControlKind,
     val x: Float,
     val y: Float,
-    val width: Float = if (kind == ControlKind.KEY) 82f else 94f,
+    val width: Float = if (kind == ControlKind.KEY) 82f else 116f,
     val height: Float = if (kind == ControlKind.KEY) 82f else 94f,
     val press: Binding = Binding(),
     val clockwise: Binding = Binding(),
@@ -29,6 +30,11 @@ data class DeckProfile(
     val name: String = "CapCut",
     val executable: String = "CapCut.exe",
     val controls: List<DeckControl> = defaultControls(),
+    val overlayScale: Float = 0.85f,
+    val overlayOpacity: Float = 0.88f,
+    val clickThrough: Boolean = true,
+    val overlayX: Int? = null,
+    val overlayY: Int? = null,
 )
 
 fun defaultControls(): List<DeckControl> {
@@ -62,8 +68,8 @@ fun defaultControls(): List<DeckControl> {
             counterClockwise = Binding("Corte anterior", "Up")),
         DeckControl("E4", ControlKind.ENCODER, 548f, 168f,
             press = Binding("Navegar", ""),
-            clockwise = Binding("+10 passos", "Shift+Right"),
-            counterClockwise = Binding("-10 passos", "Shift+Left")),
+            clockwise = Binding("Avançar timeline", "Shift+Right"),
+            counterClockwise = Binding("Voltar timeline", "Shift+Left")),
     )
     return keys + encoders
 }
